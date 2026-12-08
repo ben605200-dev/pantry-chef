@@ -1,6 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "pantry-chef",
+  "productName": "Pantry Chef",
+  "mainBinaryName": "pantry-chef",
   "version": "0.1.0",
   "identifier": "com.example.pantrychef",
   "build": {
@@ -10,9 +11,9 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "pantry-chef",
-        "width": 800,
-        "height": 600
+        "title": "Pantry Chef",
+        "width": 420,
+        "height": 860
       }
     ],
     "security": {
@@ -28,6 +29,10 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "android": {
+      "minSdkVersion": 28,
+      "versionCode": 1
+    }
   }
 }
