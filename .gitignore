@@ -1,0 +1,47 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Node
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Rust / Tauri build output
+target/
+**/target/
+src-tauri/gen/schemas/
+
+# Android build outputs
+src-tauri/gen/android/**/build/
+src-tauri/gen/android/.gradle/
+src-tauri/gen/android/**/.cxx/
+src-tauri/gen/android/app/src/main/jniLibs/
+src-tauri/gen/android/buildSrc/.gradle/
+src-tauri/gen/android/.idea/
+*.apk
+*.aab
+*.ap_
+*.dex
+local.properties
+
+# Signing: never commit keystores or their passwords
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+signing.properties
+**/keystore.properties
+.env
+.env.*
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.sw?

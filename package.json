@@ -1,0 +1,14 @@
+{
+  "name": "pantry-chef",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.1.5",
+    "@babel/preset-env": "^8.1.5",
+    "@tauri-apps/cli": "^2"
+  }
+}
