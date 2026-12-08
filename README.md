@@ -57,6 +57,8 @@ npm run tauri android build -- --apk --target aarch64 --target armv7 --debug
 
 Output: `src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk`
 
+The debug APK is large (about 250 MB) because the Rust libraries keep their debug symbols. Use it for a quick test; the release APK is about 9 MB.
+
 Release APK (signed if `keystore.properties` exists, see below):
 
 ```sh
