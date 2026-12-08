@@ -4,7 +4,12 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "test": "node --test tests/",
+    "check:compat": "node scripts/check-compat.mjs",
+    "check": "npm test && npm run check:compat",
+    "make:icon": "node scripts/make-icon.mjs app-icon.png",
+    "make:wav": "node scripts/make-wav.mjs"
   },
   "devDependencies": {
     "@babel/core": "^8.1.5",
@@ -13,5 +18,9 @@
   },
   "dependencies": {
     "@tauri-apps/plugin-notification": "^2.8.1"
+  },
+  "description": "Pantry Chef: a cooking companion for Android (Tauri 2).",
+  "engines": {
+    "node": ">=20"
   }
 }
