@@ -12,12 +12,12 @@ export var UNITS = [
   { id: 'tsp', label: 'tsp', kind: 'volume', base: 4.92892159375, system: 'us' },
   { id: 'tbsp', label: 'tbsp', kind: 'volume', base: 14.78676478125, system: 'us' },
   { id: 'floz', label: 'fl oz', kind: 'volume', base: 29.5735295625, system: 'us' },
-  { id: 'cup', label: 'cup', kind: 'volume', base: 236.5882365, system: 'us' },
+  { id: 'cup', label: 'cup', plural: 'cups', kind: 'volume', base: 236.5882365, system: 'us' },
   { id: 'pc', label: '', kind: 'count', base: 1, system: 'any' },
-  { id: 'pinch', label: 'pinch', kind: 'count', base: 1, system: 'any' },
-  { id: 'clove', label: 'clove', kind: 'count', base: 1, system: 'any' },
-  { id: 'can', label: 'can', kind: 'count', base: 1, system: 'any' },
-  { id: 'bunch', label: 'bunch', kind: 'count', base: 1, system: 'any' },
+  { id: 'pinch', label: 'pinch', plural: 'pinches', kind: 'count', base: 1, system: 'any' },
+  { id: 'clove', label: 'clove', plural: 'cloves', kind: 'count', base: 1, system: 'any' },
+  { id: 'can', label: 'can', plural: 'cans', kind: 'count', base: 1, system: 'any' },
+  { id: 'bunch', label: 'bunch', plural: 'bunches', kind: 'count', base: 1, system: 'any' },
 ];
 
 var BY_ID = {};
@@ -56,9 +56,11 @@ export function normalizeUnit(id) {
   return u ? u.id : String(id || '').trim();
 }
 
-export function unitLabel(id) {
+// Label for showing next to an amount: "1 cup", "2 cups".
+export function unitLabel(id, amount) {
   var u = getUnit(id);
-  return u ? u.label : String(id || '');
+  if (!u) return String(id || '');
+  return amount > 1 && u.plural ? u.plural : u.label;
 }
 
 // Can two units be converted into each other?
@@ -84,6 +86,8 @@ export function convert(amount, from, to) {
 export function toSystem(amount, unit, system) {
   var u = getUnit(unit);
   if (!u || u.kind === 'count') return { amount: amount, unit: u ? u.id : unit };
+  // Spoons are used in metric kitchens too: keep them as they are.
+  if (system !== 'us' && (u.id === 'tsp' || u.id === 'tbsp')) return { amount: amount, unit: u.id };
   var base = amount * u.base;
   var target;
   if (u.kind === 'mass') {

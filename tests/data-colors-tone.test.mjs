@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { exportData, parseImport, exportFileName } from '../src/js/lib/data.js';
 import { makeRecipe } from '../src/js/lib/recipes.js';
 import { makePantryItem } from '../src/js/lib/pantry.js';
-import { isValidHex, normalizeHex, hexError, accentText, resolveAccent, ACCENTS } from '../src/js/lib/colors.js';
+import { isValidHex, normalizeHex, hexError, accentText, resolveAccent, mixHex, ACCENTS } from '../src/js/lib/colors.js';
 import { TONE, CLICK, toneDuration, renderTone, encodeWav, envelope } from '../src/js/lib/tone.js';
 
 const now = Date.UTC(2026, 11, 8, 12);
@@ -61,6 +61,8 @@ test('accent presets and readable accent text', () => {
   assert.equal(resolveAccent('#123', 'dark'), '#112233');
   assert.equal(accentText('#ea580c'), '#ffffff');
   assert.equal(accentText('#4ade80'), '#1c1917');
+  assert.equal(mixHex('#000000', '#ffffff', 0.5), '#808080');
+  assert.equal(mixHex('#ea580c', '#000000', 0), '#ea580c');
 });
 
 test('tone: two or three soft beeps, about 1.5 seconds', () => {

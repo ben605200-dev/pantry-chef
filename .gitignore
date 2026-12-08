@@ -45,3 +45,4 @@ signing.properties
 .DS_Store
 *.suo
 *.sw?
+.claude/

@@ -29,6 +29,8 @@ test('metric amounts use decimals, US and counts use fractions', () => {
   assert.equal(formatQuantity(800, 'g'), '800 g');
   assert.equal(formatQuantity(2, 'pc'), '2');
   assert.equal(formatQuantity(0.75, 'cup'), '3/4 cup');
+  assert.equal(formatQuantity(1.5, 'cup'), '1 1/2 cups');
+  assert.equal(formatQuantity(2, 'clove'), '2 cloves');
 });
 
 test('scaling multiplies every amount and leaves blanks alone', () => {
@@ -73,6 +75,8 @@ test('display system picks a readable unit', () => {
   assert.equal(r.unit, 'cup');
   r = toSystem(5, 'ml', 'us');
   assert.equal(r.unit, 'tsp');
+  r = toSystem(3, 'tbsp', 'metric');
+  assert.deepEqual(r, { amount: 3, unit: 'tbsp' }, 'spoons stay spoons in metric');
   r = toSystem(3, 'pc', 'us');
   assert.deepEqual(r, { amount: 3, unit: 'pc' });
 });
@@ -83,6 +87,8 @@ test('displayIngredient does not change the ingredient', () => {
   assert.equal(shown.text, '1 cup');
   assert.equal(ing.unit, 'ml');
   assert.equal(displayIngredient(ing, 'metric').text, '250 ml');
+  assert.equal(displayIngredient({ name: 'Rice', amount: 2, unit: 'cup' }, 'metric').text, '475 ml');
+  assert.equal(displayIngredient({ name: 'Flour', amount: 1, unit: 'oz' }, 'metric').text, '28 g');
 });
 
 test('every unit has a base factor and kind', () => {

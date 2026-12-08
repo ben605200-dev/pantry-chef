@@ -2,38 +2,57 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="stylesheet" href="styles.css" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tauri App</title>
-    <script type="module" src="/main.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Pantry Chef</title>
+    <script>
+      // Apply the saved theme before the first paint, so there is no flash.
+      // theme.js saves the resolved colours to pc.theme whenever they change.
+      (function () {
+        var root = document.documentElement;
+        try {
+          var saved = JSON.parse(localStorage.getItem('pc.theme') || 'null');
+          var settings = JSON.parse(localStorage.getItem('pc.settings') || 'null') || {};
+          var appearance = settings.appearance || 'system';
+          var dark = appearance === 'dark' ||
+            (appearance === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          root.setAttribute('data-theme', dark ? 'dark' : 'light');
+          if (settings.reduceMotion) root.className += ' reduce-motion';
+          var vars = saved && saved[dark ? 'dark' : 'light'];
+          if (vars) {
+            for (var k in vars) {
+              if (Object.prototype.hasOwnProperty.call(vars, k)) root.style.setProperty(k, vars[k]);
+            }
+          }
+        } catch (e) {
+          root.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="css/app.css" />
+    <script type="module" src="js/app.js" defer></script>
   </head>
-
   <body>
-    <main class="container">
-      <h1>Welcome to Tauri</h1>
-
-      <div class="row">
-        <a href="https://tauri.app" target="_blank">
-          <img src="/assets/tauri.svg" class="logo tauri" alt="Tauri logo" />
-        </a>
-        <a
-          href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"
-          target="_blank"
-        >
-          <img
-            src="/assets/javascript.svg"
-            class="logo vanilla"
-            alt="JavaScript logo"
-          />
-        </a>
+    <div id="splash" aria-hidden="true">
+      <div class="splash-mark">
+        <svg viewBox="0 0 1024 1024" width="112" height="112" aria-hidden="true">
+          <rect x="0" y="0" width="1024" height="1024" rx="224" class="splash-tile" />
+          <g class="splash-hat">
+            <circle cx="512" cy="400" r="165" />
+            <circle cx="345" cy="470" r="130" />
+            <circle cx="679" cy="470" r="130" />
+            <rect x="370" y="450" width="284" height="230" rx="20" />
+            <rect x="350" y="712" width="324" height="88" rx="28" />
+          </g>
+        </svg>
+        <div class="splash-name">Pantry Chef</div>
       </div>
-      <p>Click on the Tauri logo to learn more about the framework</p>
-
-      <form class="row" id="greet-form">
-        <input id="greet-input" placeholder="Enter a name..." />
-        <button type="submit">Greet</button>
-      </form>
-      <p id="greet-msg"></p>
-    </main>
+    </div>
+    <div id="app">
+      <div id="views" class="view-host"></div>
+      <nav id="tabbar" class="tabbar" aria-label="Main"></nav>
+    </div>
+    <div id="overlays"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </body>
 </html>

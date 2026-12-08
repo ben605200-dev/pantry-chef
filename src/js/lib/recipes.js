@@ -33,8 +33,14 @@ export function formatFraction(n, approx) {
 }
 
 // Decimal style for metric weights and volumes: 800, 1.2, 12.5, 0.25.
-export function formatDecimal(n) {
+// approx (converted amounts): 473.2 -> 475, 28.3 -> 28, 1.13 -> 1.1.
+export function formatDecimal(n, approx) {
   if (n == null || isNaN(n)) return '';
+  if (approx) {
+    if (n >= 100) return String(Math.round(n / 5) * 5);
+    if (n >= 10) return String(Math.round(n));
+    return trimDecimal(n, 1);
+  }
   if (n >= 100) return String(Math.round(n));
   if (n >= 10) return trimDecimal(n, 1);
   return trimDecimal(n, 2);
@@ -44,15 +50,15 @@ export function formatDecimal(n) {
 // decimals for metric units.
 export function formatAmount(n, unit, approx) {
   var u = getUnit(unit);
-  if (u && u.system === 'metric') return formatDecimal(n);
+  if (u && u.system === 'metric') return formatDecimal(n, approx);
   return formatFraction(n, approx);
 }
 
 // "1 1/2 cup", "800 g", "2"
 export function formatQuantity(n, unit, approx) {
   if (n == null || n === '' || isNaN(n)) return unitLabel(unit);
-  var label = unitLabel(unit);
   var amt = formatAmount(n, unit, approx);
+  var label = unitLabel(unit, amt === '1' ? 1 : n);
   return label ? amt + ' ' + label : amt;
 }
 

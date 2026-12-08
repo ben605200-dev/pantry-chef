@@ -65,3 +65,16 @@ export function accentName(setting) {
   for (var i = 0; i < ACCENTS.length; i++) if (ACCENTS[i].id === setting) return ACCENTS[i].name;
   return normalizeHex(setting) ? 'Custom' : ACCENTS[0].name;
 }
+
+// Mix two hex colours. t = 0 gives a, t = 1 gives b.
+export function mixHex(a, b, t) {
+  var x = normalizeHex(a);
+  var y = normalizeHex(b);
+  if (!x || !y) return x || y || '#000000';
+  var out = '#';
+  for (var i = 1; i < 7; i += 2) {
+    var v = Math.round(parseInt(x.slice(i, i + 2), 16) * (1 - t) + parseInt(y.slice(i, i + 2), 16) * t);
+    out += (v < 16 ? '0' : '') + v.toString(16);
+  }
+  return out;
+}
